@@ -148,8 +148,10 @@ export default function App() {
 
     setStatusMsg(
       result.matchedCount > 0
-        ? `Updated ${result.matchedCount} item(s) from roster text.`
-        : 'No matching shift keywords found. Try e.g. "Saturday 2 guards 12 hours, 15% margin, add GST".'
+        ? result.notes.length > 0
+          ? result.notes.join(' · ')
+          : `Updated ${result.matchedCount} item(s) from roster text.`
+        : 'Could not parse. Try e.g. "3 guards 4pm to 10pm" or "Saturday 2 guards 12 hours".'
     );
   };
 
